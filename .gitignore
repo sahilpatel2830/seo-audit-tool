@@ -1,0 +1,18 @@
+# Environments
+.env
+.venv/
+env/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data Storage
+backend/data/*.json
+
+# IDEs
+.vscode/
+.idea/
+*.swp
