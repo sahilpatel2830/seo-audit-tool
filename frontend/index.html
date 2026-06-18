@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SEO Audit Tool</title>
+  <meta name="description" content="Technical SEO audit tool — crawl, analyze and preview SEO issues for any website." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🔍 SEO Audit Tool</h1>
+    <span>v1.0.0</span>
+  </header>
+
+  <div class="container">
+
+    <!-- Audit Form -->
+    <div class="audit-form">
+      <h2>Start a New Audit</h2>
+      <p>Enter a website URL to crawl its navigation pages and check for SEO issues.</p>
+      <div class="input-row">
+        <input
+          type="url"
+          id="urlInput"
+          placeholder="https://example.com"
+        />
+        <button id="startBtn" onclick="startAudit()">Run Audit</button>
+      </div>
+      <div class="error-msg" id="errorMsg"></div>
+      <div class="status-bar" id="statusBar">
+        <div class="status-text">⏳ Audit in progress... checking results</div>
+        <div class="scanner-line"></div>
+      </div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="summary-section" id="summarySection">
+      <div class="summary-header">
+        <h2>📊 Audit Summary</h2>
+        <button id="exportBtn" class="btn-export" onclick="downloadCSV()">📥 Download CSV</button>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="number" id="cardPagesCrawled">0</div>
+          <div class="label">Pages Crawled</div>
+        </div>
+        <div class="card">
+          <div class="number bad" id="cardMissingTitle">0</div>
+          <div class="label">Missing Title</div>
+        </div>
+        <div class="card">
+          <div class="number bad" id="cardMissingMeta">0</div>
+          <div class="label">Missing Meta Desc</div>
+        </div>
+        <div class="card">
+          <div class="number bad" id="cardMultipleH1">0</div>
+          <div class="label">Multiple H1</div>
+        </div>
+        <div class="card">
+          <div class="number bad" id="cardNoindex">0</div>
+          <div class="label">Noindex Pages</div>
+        </div>
+        <div class="card">
+          <div class="number bad" id="cardNon200">0</div>
+          <div class="label">Non-200 Pages</div>
+        </div>
+      </div>
+
+      <!-- Pages List -->
+      <div class="pages-section">
+        <h2>📄 Crawled Pages</h2>
+        <div id="pagesList"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
